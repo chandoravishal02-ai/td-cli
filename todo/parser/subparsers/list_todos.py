@@ -7,16 +7,17 @@ from todo.settings import config
 
 class ListTodosParser(BaseParser):
     """
-    usage: td [--completed] [--uncompleted] [--raw] [--group GROUP] [--interactive]
-           td l [-c] [-u] [-r] [-g GROUP] [-i]
-           td ls [-c] [-u] [-r] [-g GROUP] [-i]
-           td list [-c] [-u] [-r] [-g GROUP] [-i]
+    usage: td [--completed] [--uncompleted] [--raw] [--markdown] [--group GROUP] [--interactive]
+           td l [-c] [-u] [-r] [--markdown] [-g GROUP] [-i]
+           td ls [-c] [-u] [-r] [--markdown] [-g GROUP] [-i]
+           td list [-c] [-u] [-r] [--markdown] [-g GROUP] [-i]
 
     list todos
 
     optional arguments:
       -h, --help            show this help message and exit
       --raw, -r             only show todos
+      --markdown            print a Markdown checklist
       --completed, -c       filter by completed todos
       --uncompleted, -u     filter by uncompleted todos
       --group GROUP, -g GROUP
@@ -54,8 +55,15 @@ class ListTodosParser(BaseParser):
             action=set_value(True),
             help="only show todos",
         )
+        self.parser.add_argument(
+            "--markdown",
+            action="store_true",
+            help="print a Markdown checklist",
+        )
         self.parser.add_argument("--group", "-g", action="store", help="filter by name of group")
         self.parser.add_argument(
             "--interactive", "-i", action="store_true", help="toggle interactive mode"
         )
-        self.parser.usage = "td [--completed] [--uncompleted] [--group GROUP] [--interactive]"
+        self.parser.usage = (
+            "td [--completed] [--uncompleted] [--raw] [--markdown] [--group GROUP] [--interactive]"
+        )
