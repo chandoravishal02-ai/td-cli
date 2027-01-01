@@ -21,6 +21,13 @@ class List(Command):
 
         todos = self.service.todo.get_all(group[0], args.state)
 
+        if args.markdown:
+            print("# {group_name}\n".format(group_name=group[0] or "global"))
+            for todo in todos:
+                checkbox = "x" if todo[3] else " "
+                print("- [{checkbox}] {name}".format(checkbox=checkbox, name=todo[1]))
+            return
+
         if not args.raw:
             RenderOutput("{subsequent_indent}{bold}{blue}{group_name}{reset}\n").render(
                 subsequent_indent=" " * 4, group_name=group[0] or "global"
