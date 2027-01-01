@@ -65,6 +65,19 @@ Note that `global` is a preserved group name where you can list all your global 
 td group global preset
 ```
 
+## Export a Markdown checklist
+
+Run `td --markdown` to print the current group's todos as a Markdown task list:
+
+```markdown
+# global
+
+- [ ] Write documentation
+- [x] Review pull requests
+```
+
+Use `td --markdown --group work` to select a different group.
+
 ## API
 
 Check out the [`api`](https://github.com/darrikonn/td-cli/blob/master/API.md).
@@ -103,7 +116,7 @@ This would result in the `.md` (Markdown) file extension when editing a todo. Th
 
 ### Editor
 
-When editing a todo, `td <id> edit`, you can both specify the todo's `name` and the todo's `details` via options (see `td <id> edit --help`). If no option is specified, your todo will be opened in `vi` by default (your `environement EDITOR` will override this) where you can edit the todo's details. You can change the default editor by updating your config:
+When editing a todo, `td <id> edit`, you can both specify the todo's `name` and the todo's `details` via options (see `td <id> edit --help`). If no option is specified, your todo will be opened in `vi` by default (your `environement EDITOR` will override this) where you can edit your todo's details. You can change the default editor by updating your config:
 
 ```cfg
 [settings]
